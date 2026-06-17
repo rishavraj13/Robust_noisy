@@ -1,0 +1,70 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{amsmath}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+\title{\textbf{Robust Loss Functions under Noisy Labels on CIFAR-10}}
+\author{SAiDL Spring 2025 Assignment}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Overview}
+This project explores the robustness of different loss functions when training convolutional neural networks on the CIFAR-10 dataset with noisy labels. We experiment with two types of label noise: \textbf{40\% symmetric} and \textbf{40\% asymmetric}. The evaluated loss functions include:
+\begin{itemize}
+  \item Cross Entropy (CE)
+  \item Normalized Cross Entropy (NCE)
+  \item Normalized Focal Loss (NFL)
+  \item Active Passive Loss (APL)
+\end{itemize}
+
+\section{Experimental Setup}
+\begin{itemize}
+  \item Dataset: CIFAR-10, injected with 40\% symmetric and asymmetric noise.
+  \item Architecture: SimpleCNN with three convolutional layers and ReLU activations.
+  \item Optimizer: Adam, learning rate 0.001
+  \item Epochs: 10
+\end{itemize}
+
+\section{Results and Analysis}
+
+\subsection*{Symmetric Noise (40\%)}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{symmetric_loss.png}
+\includegraphics[width=0.45\textwidth]{symmetric_accuracy.png}
+\caption{Training Loss and Validation Accuracy under 40\% symmetric noise.}
+\end{figure}
+
+\textbf{Observations:}
+\begin{itemize}
+  \item NCE and APL show slower initial convergence but higher final accuracy.
+  \item CE overfits to noisy labels early in training.
+  \item NFL balances learning well, outperforming CE in robustness.
+\end{itemize}
+
+\subsection*{Asymmetric Noise (40\%)}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{asymmetric_loss.png}
+\includegraphics[width=0.45\textwidth]{asymmetric_accuracy.png}
+\caption{Training Loss and Validation Accuracy under 40\% asymmetric noise.}
+\end{figure}
+
+\textbf{Observations:}
+\begin{itemize}
+  \item APL consistently provides stable training and better accuracy.
+  \item NCE handles asymmetric noise better than NFL, which sometimes struggles to separate clean/noisy samples.
+  \item CE fails to generalize under asymmetric noise, confirming its sensitivity.
+\end{itemize}
+
+\section{Conclusions}
+APL and NCE emerge as robust alternatives to CE under label noise. APL in particular performs well under both noise types, making it suitable for real-world noisy datasets. Future work can explore these losses with deeper models and larger datasets.
+
+\end{document}
